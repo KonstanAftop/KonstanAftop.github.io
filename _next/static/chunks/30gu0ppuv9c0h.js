@@ -236,10 +236,12 @@
           p.x+=p.y*0.10; float col=floor(p.x*cols); float y=p.y*rows+time*speed*rows+h1(vec2(col,1.7))*20.0;
           float cell=floor(y), on=step(0.62,h1(vec2(col,cell))), f=fract(y);
           float x=abs(fract(p.x*cols)-0.5)/w;
-          return on*(1.0-smoothstep(0.5,1.0,x))*smoothstep(0.0,0.08,f)*smoothstep(len,len*0.35,f); }
+          return on*(1.0-smoothstep(0.1,1.0,x))*smoothstep(0.0,len*0.4,f)*smoothstep(len,len*0.4,f); }
         void main(){ vec2 p=vec2(vUv.x*ratio,vUv.y);
-          float a=fall(p,70.0,3.2,1.15,0.30,0.11)*0.42+fall(p+3.7,120.0,5.0,0.85,0.28,0.13)*0.26;
-          gl_FragColor=vec4(0.88,0.95,1.0,a*smoothstep(0.02,0.25,vUv.y)); }`}));a.frustumCulled=!1,a.renderOrder=1,f.add(a)}let y=!1,z=new dM;g.add(z),f.add(g);let A={value:new p(0,0)},B=new eR;b&&c&&Promise.all([B.loadAsync(b),B.loadAsync(c)]).then(([a,b])=>{a.anisotropy=e.capabilities.getMaxAnisotropy(),b.generateMipmaps=!1,b.minFilter=1006,z.add(new bs(new bN(2,2),new by({transparent:!0,depthTest:!1,depthWrite:!1,uniforms:{body:{value:a},eyes:{value:b},gaze:A},vertexShader:"varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",fragmentShader:`varying vec2 vUv; uniform sampler2D body, eyes; uniform vec2 gaze;
+          float a=fall(p,70.0,3.2,1.15,0.30,0.11)*0.55+fall(p+3.7,120.0,5.0,0.85,0.28,0.13)*0.34;
+          // the blue of the clouds, paler where the sky is, and gone before the water turns to mist
+          vec3 c=mix(vec3(0.80,0.90,0.97),vec3(0.55,0.73,0.93),smoothstep(0.35,0.80,vUv.y));
+          gl_FragColor=vec4(c,a*smoothstep(0.12,0.55,vUv.y)); }`}));a.frustumCulled=!1,a.renderOrder=1,f.add(a)}let y=!1,z=new dM;g.add(z),f.add(g);let A={value:new p(0,0)},B=new eR;b&&c&&Promise.all([B.loadAsync(b),B.loadAsync(c)]).then(([a,b])=>{a.anisotropy=e.capabilities.getMaxAnisotropy(),b.generateMipmaps=!1,b.minFilter=1006,z.add(new bs(new bN(2,2),new by({transparent:!0,depthTest:!1,depthWrite:!1,uniforms:{body:{value:a},eyes:{value:b},gaze:A},vertexShader:"varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",fragmentShader:`varying vec2 vUv; uniform sampler2D body, eyes; uniform vec2 gaze;
         vec3 tile(vec2 px, float k){ vec2 q=clamp((px-vec2(370.0,320.0))/vec2(272.0,96.0),0.01,0.99); return texture2D(eyes,vec2(q.x,1.0-(q.y+k)/3.0)).rgb; }
         void main(){
           vec4 c=texture2D(body,vUv);
