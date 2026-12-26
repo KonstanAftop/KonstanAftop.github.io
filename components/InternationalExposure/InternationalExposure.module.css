@@ -1,0 +1,41 @@
+.trips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 24px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trips > li {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.photo {
+  aspect-ratio: 1;
+  border-radius: 28px;
+}
+.modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.modules li {
+  padding: 6px 14px;
+  border-radius: 18px;
+  background: #e1effd;
+  color: #0b3a7e;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .trips > li {
+    flex-basis: 100%;
+  }
+  .photo {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -1,0 +1,73 @@
+.section {
+  /* Lets the row run to the screen edges while the first card lines up with the page */
+  --bleed: max(0px, (100vw - 1130px) / 2);
+  padding: 136px 0 0;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--gutter);
+}
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+.arrows button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0f5fcb;
+  color: #fff;
+  cursor: pointer;
+}
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slides {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  margin: 40px calc(-1 * var(--bleed)) 0;
+  padding: 0 calc(var(--bleed) + var(--gutter));
+  overflow-x: auto;
+  scroll-padding-inline: calc(var(--bleed) + var(--gutter));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  cursor: grab;
+}
+.slides::-webkit-scrollbar {
+  display: none;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #b5d3f1;
+}
+.dotOn {
+  width: 34px;
+  background: #0f5fcb;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 72px;
+  }
+}

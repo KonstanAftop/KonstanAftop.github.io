@@ -1,0 +1,68 @@
+.card {
+  display: flex;
+  flex: 0 0 min(260px, 78%);
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px 14px 20px;
+  border: 1.5px solid #cfe3f7;
+  border-radius: 28px;
+  background: #fff;
+  scroll-snap-align: start;
+}
+.shot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: #dcebfd;
+}
+.framed {
+  border: 1px solid #cfe3f7;
+  background: #fff;
+}
+.title {
+  margin: 18px 8px 0;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.detail {
+  margin: 8px 8px 0;
+  padding-bottom: 24px;
+  color: #35557f;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 10px;
+  margin: auto 8px 0;
+}
+.badge {
+  padding: 4px 12px;
+  border: 1.5px solid #cfe3f7;
+  border-radius: 20px;
+  color: #35557f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 24px;
+  background: #e1effd;
+  color: #0b3a7e;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.link img {
+  display: block;
+}

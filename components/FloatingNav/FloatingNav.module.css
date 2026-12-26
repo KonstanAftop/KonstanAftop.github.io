@@ -1,0 +1,94 @@
+.rail {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 28px;
+  bottom: 0;
+  padding-top: 110px;
+  pointer-events: none;
+}
+.pill {
+  position: sticky;
+  /* Centred on the screen: the pill is about 428px tall */
+  top: max(16px, calc(50vh - 214px));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #c4dbf0;
+  border-radius: 31px;
+  background: #fff;
+}
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: transparent;
+  color: #0b3a7e;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.on {
+  background: #0f5fcb;
+  color: #fff;
+}
+.tip {
+  position: absolute;
+  right: 60px;
+  padding: 4px 14px;
+  border-radius: 16px;
+  background: #0b2a55;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+}
+/* The name shows on hover or keyboard focus, and goes away once the icon is clicked */
+.link:not(.clicked):hover .tip,
+.link:not(.clicked):focus-visible .tip {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .rail {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .rail {
+    display: block;
+    right: 0;
+    left: 0;
+    padding: 0 0 16px;
+  }
+  .pill {
+    top: calc(100svh - 78px);
+    flex-direction: row;
+    gap: 0;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 0 auto;
+    padding: 6px;
+    box-shadow: 0 6px 24px rgba(11, 42, 85, 0.18);
+  }
+  /* Eight icons share the width, up to the desktop size */
+  .link {
+    flex: 0 1 44px;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .link svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+  .tip {
+    display: none;
+  }
+}

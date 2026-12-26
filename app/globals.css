@@ -1,0 +1,25 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #f8fcff;
+}
+
+/* :where() keeps these weaker than any component class */
+:where(a) {
+  color: #0b3a7e;
+}
+:where(a:hover) {
+  color: #0a5cd0;
+}
+a:focus-visible {
+  outline: 3px solid #ffc83d;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
