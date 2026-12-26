@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { hero, links } from "@/content/site";
 import Scene from "@/components/shared/Scene";
+import RainSound from "./RainSound";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -18,6 +19,7 @@ export default function Hero() {
             {hero.name}
           </a>
           <div className={styles.actions}>
+            <RainSound />
             <a href={links.resume} className={styles.resume}>
               {hero.resumeLabel}
             </a>

@@ -21,6 +21,7 @@ export const hero = {
   name: "Konstan",
   resumeLabel: "Resume",
   talkLabel: "Let's talk",
+  rainSoundLabel: "Rain sound",
   role: "Applied AI Product Engineer",
   headline: "Building AI solutions that empower people.",
   stackLabel: "My main stack",
