@@ -69,19 +69,22 @@
   .pill {
     top: calc(100svh - 78px);
     flex-direction: row;
-    gap: 0;
+    gap: 6px;
     width: fit-content;
-    max-width: calc(100% - 24px);
     margin: 0 auto;
     padding: 6px;
     box-shadow: 0 6px 24px rgba(11, 42, 85, 0.18);
   }
-  /* Eight icons share the width, up to the desktop size */
   .link {
-    flex: 0 1 44px;
-    min-width: 0;
-    height: auto;
-    aspect-ratio: 1;
+    width: 44px;
+    height: 44px;
+  }
+  .phoneOn {
+    background: #0f5fcb;
+    color: #fff;
+  }
+  .desktopOnly {
+    display: none;
   }
   .link svg {
     flex: none;

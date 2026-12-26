@@ -6,6 +6,24 @@
     url("/assets/hero-desktop.jpg") 50% 100% / cover no-repeat,
     linear-gradient(180deg, #1d467c 0%, #2f659f 40%, #6a9cc6 60%, #c9dde6 70%, #f6ebcb 75%);
 }
+/* Mist over the water, so the sky melts into the page like the footer does */
+.sky::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 200px;
+  background: linear-gradient(
+    to top,
+    #f8fcff 0%,
+    rgba(248, 252, 255, 0.86) 18%,
+    rgba(248, 252, 255, 0.5) 45%,
+    rgba(248, 252, 255, 0.16) 75%,
+    rgba(248, 252, 255, 0) 100%
+  );
+  pointer-events: none;
+}
 .scene {
   position: absolute;
   inset: 0;
@@ -83,34 +101,50 @@
   letter-spacing: -0.03em;
 }
 
+/* The top padding leaves room for the names, which the fading edges would cut off */
 .stack {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
   box-sizing: border-box;
-  width: fit-content;
+  width: 600px;
   max-width: 100%;
-  margin: 36px 0 0;
-  padding: 8px 14px;
-  border-radius: 32px;
-  background: #fff;
+  margin-top: -8px;
+  padding-top: 44px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.tools {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
   list-style: none;
+  animation: glide 36s linear infinite;
+}
+.stack:hover .tools {
+  animation-play-state: paused;
+}
+@keyframes glide {
+  to {
+    transform: translateX(-100%);
+  }
 }
 .tool {
   position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 48px;
+  width: 78px;
   height: 48px;
 }
 .tool img {
   display: block;
   object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(11, 42, 85, 0.45));
 }
 .tip {
   position: absolute;
-  bottom: 60px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   padding: 4px 14px;
@@ -148,19 +182,39 @@
     font-size: 44px;
   }
   .stack {
-    flex-wrap: nowrap;
-    gap: 0;
-    margin-top: 20px;
-    padding: 6px 10px;
-    border-radius: 26px;
+    margin-top: 10px;
+    padding-top: 0;
   }
   .tool {
-    flex: 0 1 36px;
-    width: 36px;
-    height: 40px;
+    width: 60px;
+    height: 48px;
   }
   .tool img {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+  }
+  /* Wide logos (Go, n8n) need more room to look the same size */
+  .tool img[width="40"] {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    width: auto;
+    mask-image: none;
+  }
+  .tools {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    animation: none;
+  }
+  .tools[aria-hidden="true"] {
+    display: none;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .tool {
+    height: 34px;
   }
 }

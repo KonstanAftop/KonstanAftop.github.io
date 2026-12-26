@@ -25,16 +25,25 @@ export default function FloatingNav() {
     return () => window.removeEventListener("scroll", track);
   }, []);
 
+  // The phone bar has fewer items, so it lights up the last one it has at or before the current section
+  const phoneCurrent = nav.slice(0, nav.findIndex(({ id }) => id === current) + 1).findLast((item) => !item.desktopOnly)?.id;
+
   return (
     <nav className={styles.rail} aria-label="Sections">
       <div className={styles.pill}>
-        {nav.map(({ id, label, icon }) => (
+        {nav.map(({ id, label, icon, desktopOnly }) => (
           <a
             key={id}
             href={`#${id}`}
             aria-label={label}
             aria-current={id === current ? "true" : undefined}
-            className={[styles.link, id === current && styles.on, id === clicked && styles.clicked]
+            className={[
+              styles.link,
+              id === current && styles.on,
+              id === phoneCurrent && styles.phoneOn,
+              desktopOnly && styles.desktopOnly,
+              id === clicked && styles.clicked,
+            ]
               .filter(Boolean)
               .join(" ")}
             onClick={() => setClicked(id)}

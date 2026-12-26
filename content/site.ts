@@ -24,13 +24,14 @@ export const hero = {
   role: "Applied AI Product Engineer",
   headline: "Building AI solutions that empower people.",
   stackLabel: "My main stack",
+  // Shown in white: logos that lose their details that way have a "-white" file
   stack: [
     { name: "Python", icon: "/assets/icons/python.svg" },
     { name: "n8n", icon: "/assets/icons/n8n.svg", size: 40 },
     { name: "Go", icon: "/assets/icons/go.svg", size: 40 },
-    { name: "Next.js", icon: "/assets/icons/nextjs.svg" },
-    { name: "Amazon S3", icon: "/assets/icons/s3.png" },
-    { name: "PostgreSQL", icon: "/assets/icons/postgresql.svg" },
+    { name: "Next.js", icon: "/assets/icons/nextjs-white.svg" },
+    { name: "Amazon S3", icon: "/assets/icons/s3-white.png" },
+    { name: "PostgreSQL", icon: "/assets/icons/postgresql-white.svg" },
     { name: "Claude", icon: "/assets/icons/claude.svg" },
     { name: "ChatGPT", icon: "/assets/icons/chatgpt.svg" },
     { name: "Docker", icon: "/assets/icons/docker.svg" },
@@ -42,14 +43,15 @@ export const hero = {
   },
 };
 
-export const nav: { id: string; label: string; icon: IconName }[] = [
+// `desktopOnly` items are left out of the phone bar, which stays on the item before them
+export const nav: { id: string; label: string; icon: IconName; desktopOnly?: boolean }[] = [
   { id: "top", label: "Home", icon: "home" },
   { id: "about", label: "About", icon: "about" },
   { id: "experience", label: "Experience", icon: "experience" },
   { id: "work", label: "Work", icon: "work" },
-  { id: "teaching", label: "Teaching", icon: "teaching" },
-  { id: "awards", label: "Awards", icon: "awards" },
-  { id: "exposure", label: "Exposure", icon: "exposure" },
+  { id: "teaching", label: "Teaching", icon: "teaching", desktopOnly: true },
+  { id: "awards", label: "Awards", icon: "awards", desktopOnly: true },
+  { id: "exposure", label: "Exposure", icon: "exposure", desktopOnly: true },
   { id: "contact", label: "Contact", icon: "contact" },
 ];
 
